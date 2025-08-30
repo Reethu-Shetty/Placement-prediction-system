@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Placement Prediction</h1>
+    <form method="post">
+      <div class="grid">
+        <label>CGPA<input name="cgpa" type="number" step="0.01" value="7" required></label>
+        <label>10th %<input name="tenth_percent" type="number" step="0.1" value="75" required></label>
+        <label>12th %<input name="twelfth_percent" type="number" step="0.1" value="75" required></label>
+        <label>Projects<input name="num_projects" type="number" step="1" value="1" required></label>
+        <label>Internships<input name="internships" type="number" step="1" value="0" required></label>
+        <label>Coding Score (0-100)<input name="coding_score" type="number" step="1" value="60" required></label>
+        <label>Extra Curricular (0 or 1)<input name="extra_curricular" type="number" step="1" value="0" required></label>
+        <label>Algorithms Course (0 or 1)<input name="algorithms_course" type="number" step="1" value="1" required></label>
+        <label>University Rank (0 = NA, 1-5 = Rank)<input name="university_rank" type="number" step="1" min="0" max="5" value="0" required></label>
+      </div>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="error">{{ result.error }}</div>
+      {% else %}
+        <div class="result">
+          <p><strong>Logistic Regression probability:</strong> {{ result.lr_prob }}</p>
+          <p><strong>Random Forest probability:</strong> {{ result.rf_prob }}</p>
+          <p><strong>Average probability:</strong> {{ result.avg_prob }}</p>
+          <p><em>{{ result.recommendation }}</em></p>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
